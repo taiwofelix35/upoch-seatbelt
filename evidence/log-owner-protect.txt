@@ -1,0 +1,5 @@
+workflow #21: owner 0x047636808AeB3304C8a797565d6c9453ED3F8ff8, guardians [], policy {"guardianThreshold":0,"ownerApprovalRequired":true,"ownerFallbackDelay":0,"timelock":3600,"approvalWindow":86400,"executionWindow":86400}
+addGuardian(0xd54580c8cbf3abc028db4dc05d4ce2f7d117f824) 0x3d109b437a2a995b35b9925e6dc12cd3793fec2d490181089703982bb471f281 status success gas 101122 — https://robinhoodchain.blockscout.com/tx/0x3d109b437a2a995b35b9925e6dc12cd3793fec2d490181089703982bb471f281
+setPolicy(guardianThreshold 1) 0x96a8c62864556549f51ace2c8c06809a640a1b7ba67082af0700b09fb4fd5020 status success gas 41483 — https://robinhoodchain.blockscout.com/tx/0x96a8c62864556549f51ace2c8c06809a640a1b7ba67082af0700b09fb4fd5020
+now: guardians [0xD54580c8CBF3abc028dB4dC05d4ce2F7D117f824], policy {"guardianThreshold":1,"ownerApprovalRequired":true,"ownerFallbackDelay":0,"timelock":3600,"approvalWindow":86400,"executionWindow":86400}
+txs: 0x3d109b437a2a995b35b9925e6dc12cd3793fec2d490181089703982bb471f281,0x96a8c62864556549f51ace2c8c06809a640a1b7ba67082af0700b09fb4fd5020

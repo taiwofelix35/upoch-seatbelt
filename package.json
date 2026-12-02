@@ -4,13 +4,16 @@
   "private": true,
   "type": "module",
   "description": "A small payout agent connected to @upoch/guard over MCP: a bad instruction tries to reroute a payment, Risk Check blocks it on-chain, and the agent rolls back to the good checkpoint (Robinhood Chain mainnet).",
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "agent": "tsx src/agent.ts",
     "status": "tsx src/status.ts",
     "handover-accept": "tsx src/handover-accept.ts",
     "move-eth": "tsx src/move-eth.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "owner-protect": "tsx src/owner-protect.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
