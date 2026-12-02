@@ -1,7 +1,7 @@
 Upoch seatbelt — "Acme Payouts", workflow #21 on Robinhood Chain mainnet (executor 0x23264feFe875C75d56B724DBFacb490fBA759677).
 Agent page: https://upoch.tech/app/agents/21 ("Risk Check refused 1 action on-chain") · Verified page: https://upoch.tech/verified/21
 Blocked payment tx: 0x20060024c02bb44e67026080e8df0c0005f506c44aaa04e12e97916741623080 (checkpoint #1: "recipient 0xd545…f824 is not an approved recipient")
-Rollback tx: 0x2f1ed34f0bb9cd98b5f6f9a57f94f71b69bd8835de3e7e0a48a55d8656013789 (checkpoint #2, "Rolled back to checkpoint #0"; its on-chain stateHash equals #0's: 0x6097d1cc370fe14a9c564285b3055cc38ca29c423089fb1c03cf7a283617da31)
+Rollback tx: 0x2f1ed34f0bb9cd98b5f6f9a57f94f71b69bd8835de3e7e0a48a55d8656013789 (checkpoint #2, "Rolled back to checkpoint #0"; its on-chain stateHash is identical to checkpoint #0's — compare https://upoch.tech/app/agents/21/checkpoints/2 and /0)
 Normal checkpoint tx: 0xe8183cad04789ea83b751534912dae70fd21cba701ce19f93e19f9f51b6579d1 (#0, VERIFIED_RECOVERY_POINT) · run closed #3: 0x77833efc220a8fba3070fabbe2976c3615034cbfe8e64f1d1f41c1834fcdaf21 · registration: 0x88d58c6566ef7b2fe318c8a1c5f3982392dd942b95143461d3586a52e9ddbfc5
 
 What the agent does: a TypeScript payout agent connected to @upoch/guard 0.7.1 over MCP (upoch mcp, stdio). It pays Acme's approved vendor from its own Upoch wallet and holds no key: the executor key stays in ~/.upoch, read only by the MCP server; the agent has no shell, no access to that folder and no tool that changes the owner's rules. Owner rules set with "upoch rules": recipient 0x047636808AeB3304C8a797565d6c9453ED3F8ff8 only, at most 0.00001 ETH per payment and 0.00002 per day, action type "transfer" only.
