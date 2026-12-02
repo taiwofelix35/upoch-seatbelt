@@ -1,0 +1,6 @@
+workflow #21: owner 0xD9FB03539D9715B83aDa93e99570842b2f854D2A, pendingOwner 0x047636808AeB3304C8a797565d6c9453ED3F8ff8
+accepting from 0x047636808AeB3304C8a797565d6c9453ED3F8ff8 (balance 6000000000000 wei)
+sent 0xa21a2922e943162b9491b3fb8b68c98c5941e4d8cde40d85c802c677c14bee3b
+status success in block 128270771, gas 38706 — https://robinhoodchain.blockscout.com/tx/0xa21a2922e943162b9491b3fb8b68c98c5941e4d8cde40d85c802c677c14bee3b
+workflow #21: owner 0x047636808AeB3304C8a797565d6c9453ED3F8ff8, pendingOwner 0x0000000000000000000000000000000000000000
+ownership accepted. Now run `upoch handover` again so the old owner key is swept and deleted.

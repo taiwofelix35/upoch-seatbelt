@@ -1,0 +1,6 @@
+
+Workflow #21 is owned by 0x047636808aeb3304c8a797565d6c9453ed3f8ff8.
+Moved 0.000003821282216 ETH left on the old owner key to the agent's key 0x23264fefe875c75d56b724dbfacb490fba759677 (0x0a96acc825bc2d71e0b34fb95c491bdd06a3a72d40080c48a194257e74e172df).
+The owner key (it was for 0xd9fb03539d9715b83ada93e99570842b2f854d2a) has been deleted from /home/user/.upoch/secrets.json.
+Check the guardians, executors and pending changes on the Owner page, and remove anything you did not add:
+  https://upoch.tech/app/agents/21/owner

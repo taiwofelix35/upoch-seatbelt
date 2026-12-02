@@ -1,0 +1,25 @@
+{
+  "name": "upoch-seatbelt",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A small payout agent connected to @upoch/guard over MCP: a bad instruction tries to reroute a payment, Risk Check blocks it on-chain, and the agent rolls back to the good checkpoint (Robinhood Chain mainnet).",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "agent": "tsx src/agent.ts",
+    "status": "tsx src/status.ts",
+    "handover-accept": "tsx src/handover-accept.ts",
+    "move-eth": "tsx src/move-eth.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@upoch/guard": "0.7.1",
+    "viem": "^2.57.2"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "tsx": "^4.23.15",
+    "typescript": "^5"
+  }
+}

@@ -1,0 +1,2749 @@
+[
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "proposalId",
+    "type": "uint256"
+   },
+   {
+    "internalType": "address",
+    "name": "approver",
+    "type": "address"
+   }
+  ],
+  "name": "AlreadyApproved",
+  "type": "error"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   }
+  ],
+  "name": "AlreadyPaused",
+  "type": "error"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "proposalId",
+    "type": "uint256"
+   },
+   {
+    "internalType": "address",
+    "name": "guardian",
+    "type": "address"
+   }
+  ],
+  "name": "AlreadyRejected",
+  "type": "error"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "address",
+    "name": "account",
+    "type": "address"
+   }
+  ],
+  "name": "DuplicateAddress",
+  "type": "error"
+ },
+ {
+  "inputs": [],
+  "name": "EmptyCommitment",
+  "type": "error"
+ },
+ {
+  "inputs": [],
+  "name": "EmptyProposal",
+  "type": "error"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   }
+  ],
+  "name": "FallbackDisabled",
+  "type": "error"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint64",
+    "name": "availableAt",
+    "type": "uint64"
+   }
+  ],
+  "name": "FallbackNotReady",
+  "type": "error"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "address",
+    "name": "guardian",
+    "type": "address"
+   },
+   {
+    "internalType": "uint64",
+    "name": "until",
+    "type": "uint64"
+   }
+  ],
+  "name": "GuardianInCooldown",
+  "type": "error"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint64",
+    "name": "expected",
+    "type": "uint64"
+   },
+   {
+    "internalType": "uint64",
+    "name": "actual",
+    "type": "uint64"
+   }
+  ],
+  "name": "HeadChanged",
+  "type": "error"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "length",
+    "type": "uint256"
+   }
+  ],
+  "name": "InvalidDataURI",
+  "type": "error"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "length",
+    "type": "uint256"
+   }
+  ],
+  "name": "InvalidMetadataURI",
+  "type": "error"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "enum IEpoch.PolicyRule",
+    "name": "rule",
+    "type": "uint8"
+   }
+  ],
+  "name": "InvalidPolicy",
+  "type": "error"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "proposalId",
+    "type": "uint256"
+   },
+   {
+    "internalType": "enum IEpoch.ProposalState",
+    "name": "state",
+    "type": "uint8"
+   }
+  ],
+  "name": "InvalidProposalState",
+  "type": "error"
+ },
+ {
+  "inputs": [],
+  "name": "InvalidSignature",
+  "type": "error"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint64",
+    "name": "targetSequence",
+    "type": "uint64"
+   }
+  ],
+  "name": "InvalidTarget",
+  "type": "error"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   }
+  ],
+  "name": "NoExecutors",
+  "type": "error"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   },
+   {
+    "internalType": "address",
+    "name": "caller",
+    "type": "address"
+   }
+  ],
+  "name": "NotExecutor",
+  "type": "error"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   },
+   {
+    "internalType": "address",
+    "name": "caller",
+    "type": "address"
+   }
+  ],
+  "name": "NotExecutorOrOwner",
+  "type": "error"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   },
+   {
+    "internalType": "address",
+    "name": "caller",
+    "type": "address"
+   }
+  ],
+  "name": "NotGuardian",
+  "type": "error"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "address",
+    "name": "account",
+    "type": "address"
+   }
+  ],
+  "name": "NotInRole",
+  "type": "error"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   },
+   {
+    "internalType": "address",
+    "name": "caller",
+    "type": "address"
+   }
+  ],
+  "name": "NotOwner",
+  "type": "error"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   },
+   {
+    "internalType": "address",
+    "name": "caller",
+    "type": "address"
+   }
+  ],
+  "name": "NotOwnerOrGuardian",
+  "type": "error"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   }
+  ],
+  "name": "NotPaused",
+  "type": "error"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   },
+   {
+    "internalType": "address",
+    "name": "caller",
+    "type": "address"
+   }
+  ],
+  "name": "NotPendingOwner",
+  "type": "error"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "proposalId",
+    "type": "uint256"
+   },
+   {
+    "internalType": "address",
+    "name": "caller",
+    "type": "address"
+   }
+  ],
+  "name": "NotProposer",
+  "type": "error"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint64",
+    "name": "readyAt",
+    "type": "uint64"
+   }
+  ],
+  "name": "NotYetExecutable",
+  "type": "error"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "proposalId",
+    "type": "uint256"
+   }
+  ],
+  "name": "OwnerProposalNotRejectable",
+  "type": "error"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "bytes32",
+    "name": "expected",
+    "type": "bytes32"
+   },
+   {
+    "internalType": "bytes32",
+    "name": "supplied",
+    "type": "bytes32"
+   }
+  ],
+  "name": "ParentMismatch",
+  "type": "error"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   },
+   {
+    "internalType": "uint256",
+    "name": "proposalId",
+    "type": "uint256"
+   }
+  ],
+  "name": "ProposalActive",
+  "type": "error"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "proposalId",
+    "type": "uint256"
+   }
+  ],
+  "name": "ProposalNotActive",
+  "type": "error"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   },
+   {
+    "internalType": "bytes32",
+    "name": "recoveryId",
+    "type": "bytes32"
+   }
+  ],
+  "name": "RecoveryAlreadyRecorded",
+  "type": "error"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "address",
+    "name": "relayer",
+    "type": "address"
+   }
+  ],
+  "name": "RelayerNotAuthorized",
+  "type": "error"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "address",
+    "name": "account",
+    "type": "address"
+   }
+  ],
+  "name": "RoleConflict",
+  "type": "error"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "deadline",
+    "type": "uint256"
+   }
+  ],
+  "name": "SignatureExpired",
+  "type": "error"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint64",
+    "name": "targetSequence",
+    "type": "uint64"
+   }
+  ],
+  "name": "TargetIsHead",
+  "type": "error"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint64",
+    "name": "targetSequence",
+    "type": "uint64"
+   }
+  ],
+  "name": "TargetNotAncestor",
+  "type": "error"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "count",
+    "type": "uint256"
+   }
+  ],
+  "name": "TooManyExecutorChanges",
+  "type": "error"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "count",
+    "type": "uint256"
+   }
+  ],
+  "name": "TooManyExecutors",
+  "type": "error"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "count",
+    "type": "uint256"
+   }
+  ],
+  "name": "TooManyGuardianRemovals",
+  "type": "error"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "count",
+    "type": "uint256"
+   }
+  ],
+  "name": "TooManyGuardians",
+  "type": "error"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   },
+   {
+    "internalType": "uint64",
+    "name": "sequence",
+    "type": "uint64"
+   }
+  ],
+  "name": "UnknownCheckpoint",
+  "type": "error"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "bytes32",
+    "name": "checkpointId",
+    "type": "bytes32"
+   }
+  ],
+  "name": "UnknownCheckpointId",
+  "type": "error"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "proposalId",
+    "type": "uint256"
+   }
+  ],
+  "name": "UnknownProposal",
+  "type": "error"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   }
+  ],
+  "name": "UnknownWorkflow",
+  "type": "error"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   }
+  ],
+  "name": "WorkflowPaused",
+  "type": "error"
+ },
+ {
+  "inputs": [],
+  "name": "ZeroAddress",
+  "type": "error"
+ },
+ {
+  "anonymous": false,
+  "inputs": [
+   {
+    "indexed": true,
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   },
+   {
+    "indexed": true,
+    "internalType": "uint64",
+    "name": "sequence",
+    "type": "uint64"
+   },
+   {
+    "indexed": true,
+    "internalType": "address",
+    "name": "relayer",
+    "type": "address"
+   },
+   {
+    "indexed": false,
+    "internalType": "uint256",
+    "name": "nonce",
+    "type": "uint256"
+   }
+  ],
+  "name": "CheckpointRelayed",
+  "type": "event"
+ },
+ {
+  "anonymous": false,
+  "inputs": [
+   {
+    "indexed": true,
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   },
+   {
+    "indexed": true,
+    "internalType": "uint64",
+    "name": "sequence",
+    "type": "uint64"
+   },
+   {
+    "indexed": false,
+    "internalType": "bytes32",
+    "name": "checkpointHash",
+    "type": "bytes32"
+   },
+   {
+    "indexed": false,
+    "internalType": "bytes32",
+    "name": "parentHash",
+    "type": "bytes32"
+   },
+   {
+    "indexed": false,
+    "internalType": "bytes32",
+    "name": "stateHash",
+    "type": "bytes32"
+   },
+   {
+    "indexed": false,
+    "internalType": "bytes32",
+    "name": "traceHash",
+    "type": "bytes32"
+   },
+   {
+    "indexed": false,
+    "internalType": "string",
+    "name": "dataURI",
+    "type": "string"
+   },
+   {
+    "indexed": true,
+    "internalType": "address",
+    "name": "submitter",
+    "type": "address"
+   }
+  ],
+  "name": "CheckpointSubmitted",
+  "type": "event"
+ },
+ {
+  "anonymous": false,
+  "inputs": [
+   {
+    "indexed": true,
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   },
+   {
+    "indexed": true,
+    "internalType": "address",
+    "name": "executor",
+    "type": "address"
+   },
+   {
+    "indexed": false,
+    "internalType": "bool",
+    "name": "added",
+    "type": "bool"
+   }
+  ],
+  "name": "ExecutorUpdated",
+  "type": "event"
+ },
+ {
+  "anonymous": false,
+  "inputs": [
+   {
+    "indexed": true,
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   },
+   {
+    "indexed": true,
+    "internalType": "address",
+    "name": "guardian",
+    "type": "address"
+   },
+   {
+    "indexed": false,
+    "internalType": "bool",
+    "name": "added",
+    "type": "bool"
+   }
+  ],
+  "name": "GuardianUpdated",
+  "type": "event"
+ },
+ {
+  "anonymous": false,
+  "inputs": [
+   {
+    "indexed": true,
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   },
+   {
+    "indexed": true,
+    "internalType": "address",
+    "name": "from",
+    "type": "address"
+   },
+   {
+    "indexed": true,
+    "internalType": "address",
+    "name": "to",
+    "type": "address"
+   }
+  ],
+  "name": "OwnershipTransferStarted",
+  "type": "event"
+ },
+ {
+  "anonymous": false,
+  "inputs": [
+   {
+    "indexed": true,
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   },
+   {
+    "indexed": true,
+    "internalType": "address",
+    "name": "from",
+    "type": "address"
+   },
+   {
+    "indexed": true,
+    "internalType": "address",
+    "name": "to",
+    "type": "address"
+   }
+  ],
+  "name": "OwnershipTransferred",
+  "type": "event"
+ },
+ {
+  "anonymous": false,
+  "inputs": [
+   {
+    "indexed": true,
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   },
+   {
+    "components": [
+     {
+      "internalType": "uint8",
+      "name": "guardianThreshold",
+      "type": "uint8"
+     },
+     {
+      "internalType": "bool",
+      "name": "ownerApprovalRequired",
+      "type": "bool"
+     },
+     {
+      "internalType": "uint32",
+      "name": "ownerFallbackDelay",
+      "type": "uint32"
+     },
+     {
+      "internalType": "uint32",
+      "name": "timelock",
+      "type": "uint32"
+     },
+     {
+      "internalType": "uint32",
+      "name": "approvalWindow",
+      "type": "uint32"
+     },
+     {
+      "internalType": "uint32",
+      "name": "executionWindow",
+      "type": "uint32"
+     }
+    ],
+    "indexed": false,
+    "internalType": "struct IEpoch.RecoveryPolicy",
+    "name": "policy",
+    "type": "tuple"
+   }
+  ],
+  "name": "PolicyUpdated",
+  "type": "event"
+ },
+ {
+  "anonymous": false,
+  "inputs": [
+   {
+    "indexed": true,
+    "internalType": "uint256",
+    "name": "proposalId",
+    "type": "uint256"
+   },
+   {
+    "indexed": true,
+    "internalType": "address",
+    "name": "approver",
+    "type": "address"
+   },
+   {
+    "indexed": false,
+    "internalType": "bool",
+    "name": "isOwner",
+    "type": "bool"
+   }
+  ],
+  "name": "RecoveryApproved",
+  "type": "event"
+ },
+ {
+  "anonymous": false,
+  "inputs": [
+   {
+    "indexed": true,
+    "internalType": "uint256",
+    "name": "proposalId",
+    "type": "uint256"
+   },
+   {
+    "indexed": false,
+    "internalType": "uint64",
+    "name": "guardianQuorumAt",
+    "type": "uint64"
+   }
+  ],
+  "name": "RecoveryAwaitingOwner",
+  "type": "event"
+ },
+ {
+  "anonymous": false,
+  "inputs": [
+   {
+    "indexed": true,
+    "internalType": "uint256",
+    "name": "proposalId",
+    "type": "uint256"
+   },
+   {
+    "indexed": true,
+    "internalType": "address",
+    "name": "by",
+    "type": "address"
+   }
+  ],
+  "name": "RecoveryCancelled",
+  "type": "event"
+ },
+ {
+  "anonymous": false,
+  "inputs": [
+   {
+    "indexed": true,
+    "internalType": "uint256",
+    "name": "proposalId",
+    "type": "uint256"
+   }
+  ],
+  "name": "RecoveryExecuted",
+  "type": "event"
+ },
+ {
+  "anonymous": false,
+  "inputs": [
+   {
+    "indexed": true,
+    "internalType": "uint256",
+    "name": "proposalId",
+    "type": "uint256"
+   }
+  ],
+  "name": "RecoveryExpired",
+  "type": "event"
+ },
+ {
+  "anonymous": false,
+  "inputs": [
+   {
+    "indexed": true,
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   },
+   {
+    "indexed": true,
+    "internalType": "bytes32",
+    "name": "recoveryId",
+    "type": "bytes32"
+   },
+   {
+    "indexed": true,
+    "internalType": "uint64",
+    "name": "checkpointSequence",
+    "type": "uint64"
+   },
+   {
+    "indexed": false,
+    "internalType": "bytes32",
+    "name": "checkpointHash",
+    "type": "bytes32"
+   },
+   {
+    "indexed": false,
+    "internalType": "enum IEpoch.RecoveryOutcome",
+    "name": "outcome",
+    "type": "uint8"
+   },
+   {
+    "indexed": false,
+    "internalType": "bytes32",
+    "name": "resultHash",
+    "type": "bytes32"
+   },
+   {
+    "indexed": false,
+    "internalType": "address",
+    "name": "recorder",
+    "type": "address"
+   }
+  ],
+  "name": "RecoveryFailed",
+  "type": "event"
+ },
+ {
+  "anonymous": false,
+  "inputs": [
+   {
+    "indexed": true,
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   },
+   {
+    "indexed": true,
+    "internalType": "bytes32",
+    "name": "recoveryId",
+    "type": "bytes32"
+   },
+   {
+    "indexed": true,
+    "internalType": "uint64",
+    "name": "checkpointSequence",
+    "type": "uint64"
+   },
+   {
+    "indexed": false,
+    "internalType": "bytes32",
+    "name": "checkpointHash",
+    "type": "bytes32"
+   },
+   {
+    "indexed": false,
+    "internalType": "enum IEpoch.RecoveryOutcome",
+    "name": "outcome",
+    "type": "uint8"
+   },
+   {
+    "indexed": false,
+    "internalType": "bytes32",
+    "name": "resultHash",
+    "type": "bytes32"
+   },
+   {
+    "indexed": false,
+    "internalType": "address",
+    "name": "recorder",
+    "type": "address"
+   }
+  ],
+  "name": "RecoveryFinalized",
+  "type": "event"
+ },
+ {
+  "anonymous": false,
+  "inputs": [
+   {
+    "indexed": true,
+    "internalType": "uint256",
+    "name": "proposalId",
+    "type": "uint256"
+   },
+   {
+    "indexed": true,
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   },
+   {
+    "indexed": true,
+    "internalType": "address",
+    "name": "proposer",
+    "type": "address"
+   }
+  ],
+  "name": "RecoveryProposed",
+  "type": "event"
+ },
+ {
+  "anonymous": false,
+  "inputs": [
+   {
+    "indexed": true,
+    "internalType": "uint256",
+    "name": "proposalId",
+    "type": "uint256"
+   },
+   {
+    "indexed": false,
+    "internalType": "uint64",
+    "name": "readyAt",
+    "type": "uint64"
+   },
+   {
+    "indexed": false,
+    "internalType": "bool",
+    "name": "viaOwnerFallback",
+    "type": "bool"
+   }
+  ],
+  "name": "RecoveryQueued",
+  "type": "event"
+ },
+ {
+  "anonymous": false,
+  "inputs": [
+   {
+    "indexed": true,
+    "internalType": "uint256",
+    "name": "proposalId",
+    "type": "uint256"
+   },
+   {
+    "indexed": true,
+    "internalType": "address",
+    "name": "guardian",
+    "type": "address"
+   },
+   {
+    "indexed": false,
+    "internalType": "uint8",
+    "name": "rejections",
+    "type": "uint8"
+   }
+  ],
+  "name": "RecoveryRejected",
+  "type": "event"
+ },
+ {
+  "anonymous": false,
+  "inputs": [
+   {
+    "indexed": true,
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   },
+   {
+    "indexed": true,
+    "internalType": "uint256",
+    "name": "proposalId",
+    "type": "uint256"
+   },
+   {
+    "indexed": false,
+    "internalType": "uint64",
+    "name": "fromSequence",
+    "type": "uint64"
+   },
+   {
+    "indexed": false,
+    "internalType": "uint64",
+    "name": "toSequence",
+    "type": "uint64"
+   }
+  ],
+  "name": "RolledBack",
+  "type": "event"
+ },
+ {
+  "anonymous": false,
+  "inputs": [
+   {
+    "indexed": true,
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   },
+   {
+    "indexed": false,
+    "internalType": "enum IEpoch.WorkflowStatus",
+    "name": "status",
+    "type": "uint8"
+   },
+   {
+    "indexed": true,
+    "internalType": "address",
+    "name": "by",
+    "type": "address"
+   },
+   {
+    "indexed": false,
+    "internalType": "bytes32",
+    "name": "reason",
+    "type": "bytes32"
+   }
+  ],
+  "name": "StatusChanged",
+  "type": "event"
+ },
+ {
+  "anonymous": false,
+  "inputs": [
+   {
+    "indexed": true,
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   },
+   {
+    "indexed": true,
+    "internalType": "address",
+    "name": "owner",
+    "type": "address"
+   },
+   {
+    "indexed": false,
+    "internalType": "string",
+    "name": "metadataURI",
+    "type": "string"
+   }
+  ],
+  "name": "WorkflowRegistered",
+  "type": "event"
+ },
+ {
+  "inputs": [],
+  "name": "CHECKPOINT_TYPEHASH",
+  "outputs": [
+   {
+    "internalType": "bytes32",
+    "name": "",
+    "type": "bytes32"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [],
+  "name": "MAX_EXECUTORS",
+  "outputs": [
+   {
+    "internalType": "uint256",
+    "name": "",
+    "type": "uint256"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [],
+  "name": "MAX_EXECUTOR_CHANGES",
+  "outputs": [
+   {
+    "internalType": "uint256",
+    "name": "",
+    "type": "uint256"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [],
+  "name": "MAX_GUARDIANS",
+  "outputs": [
+   {
+    "internalType": "uint256",
+    "name": "",
+    "type": "uint256"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [],
+  "name": "MAX_GUARDIAN_REMOVALS",
+  "outputs": [
+   {
+    "internalType": "uint256",
+    "name": "",
+    "type": "uint256"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [],
+  "name": "MAX_ROLLBACK_DEPTH",
+  "outputs": [
+   {
+    "internalType": "uint256",
+    "name": "",
+    "type": "uint256"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [],
+  "name": "MAX_URI_LENGTH",
+  "outputs": [
+   {
+    "internalType": "uint256",
+    "name": "",
+    "type": "uint256"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [],
+  "name": "MIN_OWNERLESS_TIMELOCK",
+  "outputs": [
+   {
+    "internalType": "uint32",
+    "name": "",
+    "type": "uint32"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [],
+  "name": "SUBMIT_TYPEHASH",
+  "outputs": [
+   {
+    "internalType": "bytes32",
+    "name": "",
+    "type": "bytes32"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   }
+  ],
+  "name": "acceptOwnership",
+  "outputs": [],
+  "stateMutability": "nonpayable",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   }
+  ],
+  "name": "activeProposalId",
+  "outputs": [
+   {
+    "internalType": "uint256",
+    "name": "",
+    "type": "uint256"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   },
+   {
+    "internalType": "address",
+    "name": "account",
+    "type": "address"
+   }
+  ],
+  "name": "addExecutor",
+  "outputs": [],
+  "stateMutability": "nonpayable",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   },
+   {
+    "internalType": "address",
+    "name": "account",
+    "type": "address"
+   }
+  ],
+  "name": "addGuardian",
+  "outputs": [],
+  "stateMutability": "nonpayable",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "proposalId",
+    "type": "uint256"
+   }
+  ],
+  "name": "approve",
+  "outputs": [],
+  "stateMutability": "nonpayable",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "proposalId",
+    "type": "uint256"
+   }
+  ],
+  "name": "cancel",
+  "outputs": [],
+  "stateMutability": "nonpayable",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "chainId",
+    "type": "uint256"
+   },
+   {
+    "internalType": "address",
+    "name": "ledger",
+    "type": "address"
+   },
+   {
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   },
+   {
+    "internalType": "uint64",
+    "name": "sequence",
+    "type": "uint64"
+   },
+   {
+    "internalType": "bytes32",
+    "name": "parentHash",
+    "type": "bytes32"
+   },
+   {
+    "internalType": "bytes32",
+    "name": "stateHash",
+    "type": "bytes32"
+   },
+   {
+    "internalType": "bytes32",
+    "name": "traceHash",
+    "type": "bytes32"
+   },
+   {
+    "internalType": "string",
+    "name": "dataURI",
+    "type": "string"
+   }
+  ],
+  "name": "computeCheckpointHash",
+  "outputs": [
+   {
+    "internalType": "bytes32",
+    "name": "",
+    "type": "bytes32"
+   }
+  ],
+  "stateMutability": "pure",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   },
+   {
+    "internalType": "address",
+    "name": "account",
+    "type": "address"
+   }
+  ],
+  "name": "cooldownUntil",
+  "outputs": [
+   {
+    "internalType": "uint64",
+    "name": "until",
+    "type": "uint64"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [],
+  "name": "domainSeparator",
+  "outputs": [
+   {
+    "internalType": "bytes32",
+    "name": "",
+    "type": "bytes32"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "proposalId",
+    "type": "uint256"
+   }
+  ],
+  "name": "execute",
+  "outputs": [],
+  "stateMutability": "nonpayable",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   },
+   {
+    "internalType": "uint64",
+    "name": "sequence",
+    "type": "uint64"
+   }
+  ],
+  "name": "getCheckpoint",
+  "outputs": [
+   {
+    "components": [
+     {
+      "internalType": "bytes32",
+      "name": "checkpointHash",
+      "type": "bytes32"
+     },
+     {
+      "internalType": "bytes32",
+      "name": "parentHash",
+      "type": "bytes32"
+     },
+     {
+      "internalType": "uint64",
+      "name": "parentSequence",
+      "type": "uint64"
+     },
+     {
+      "internalType": "bytes32",
+      "name": "stateHash",
+      "type": "bytes32"
+     },
+     {
+      "internalType": "bytes32",
+      "name": "traceHash",
+      "type": "bytes32"
+     },
+     {
+      "internalType": "bytes32",
+      "name": "dataURIHash",
+      "type": "bytes32"
+     },
+     {
+      "internalType": "address",
+      "name": "submitter",
+      "type": "address"
+     },
+     {
+      "internalType": "uint64",
+      "name": "timestamp",
+      "type": "uint64"
+     }
+    ],
+    "internalType": "struct IEpoch.Checkpoint",
+    "name": "",
+    "type": "tuple"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "bytes32",
+    "name": "checkpointId",
+    "type": "bytes32"
+   }
+  ],
+  "name": "getCheckpointById",
+  "outputs": [
+   {
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   },
+   {
+    "internalType": "uint64",
+    "name": "sequence",
+    "type": "uint64"
+   },
+   {
+    "components": [
+     {
+      "internalType": "bytes32",
+      "name": "checkpointHash",
+      "type": "bytes32"
+     },
+     {
+      "internalType": "bytes32",
+      "name": "parentHash",
+      "type": "bytes32"
+     },
+     {
+      "internalType": "uint64",
+      "name": "parentSequence",
+      "type": "uint64"
+     },
+     {
+      "internalType": "bytes32",
+      "name": "stateHash",
+      "type": "bytes32"
+     },
+     {
+      "internalType": "bytes32",
+      "name": "traceHash",
+      "type": "bytes32"
+     },
+     {
+      "internalType": "bytes32",
+      "name": "dataURIHash",
+      "type": "bytes32"
+     },
+     {
+      "internalType": "address",
+      "name": "submitter",
+      "type": "address"
+     },
+     {
+      "internalType": "uint64",
+      "name": "timestamp",
+      "type": "uint64"
+     }
+    ],
+    "internalType": "struct IEpoch.Checkpoint",
+    "name": "checkpoint",
+    "type": "tuple"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   },
+   {
+    "internalType": "uint64",
+    "name": "start",
+    "type": "uint64"
+   },
+   {
+    "internalType": "uint256",
+    "name": "count",
+    "type": "uint256"
+   }
+  ],
+  "name": "getCheckpoints",
+  "outputs": [
+   {
+    "components": [
+     {
+      "internalType": "bytes32",
+      "name": "checkpointHash",
+      "type": "bytes32"
+     },
+     {
+      "internalType": "bytes32",
+      "name": "parentHash",
+      "type": "bytes32"
+     },
+     {
+      "internalType": "uint64",
+      "name": "parentSequence",
+      "type": "uint64"
+     },
+     {
+      "internalType": "bytes32",
+      "name": "stateHash",
+      "type": "bytes32"
+     },
+     {
+      "internalType": "bytes32",
+      "name": "traceHash",
+      "type": "bytes32"
+     },
+     {
+      "internalType": "bytes32",
+      "name": "dataURIHash",
+      "type": "bytes32"
+     },
+     {
+      "internalType": "address",
+      "name": "submitter",
+      "type": "address"
+     },
+     {
+      "internalType": "uint64",
+      "name": "timestamp",
+      "type": "uint64"
+     }
+    ],
+    "internalType": "struct IEpoch.Checkpoint[]",
+    "name": "page",
+    "type": "tuple[]"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   }
+  ],
+  "name": "getExecutors",
+  "outputs": [
+   {
+    "internalType": "address[]",
+    "name": "",
+    "type": "address[]"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   }
+  ],
+  "name": "getGuardians",
+  "outputs": [
+   {
+    "internalType": "address[]",
+    "name": "",
+    "type": "address[]"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "proposalId",
+    "type": "uint256"
+   }
+  ],
+  "name": "getProposal",
+  "outputs": [
+   {
+    "components": [
+     {
+      "internalType": "uint256",
+      "name": "workflowId",
+      "type": "uint256"
+     },
+     {
+      "internalType": "address",
+      "name": "proposer",
+      "type": "address"
+     },
+     {
+      "internalType": "bool",
+      "name": "rollback",
+      "type": "bool"
+     },
+     {
+      "internalType": "uint64",
+      "name": "targetSequence",
+      "type": "uint64"
+     },
+     {
+      "internalType": "address[]",
+      "name": "executorsToRemove",
+      "type": "address[]"
+     },
+     {
+      "internalType": "address[]",
+      "name": "executorsToAdd",
+      "type": "address[]"
+     },
+     {
+      "internalType": "address[]",
+      "name": "guardiansToRemove",
+      "type": "address[]"
+     },
+     {
+      "internalType": "bool",
+      "name": "resumeAfter",
+      "type": "bool"
+     },
+     {
+      "internalType": "uint64",
+      "name": "headSequenceAtProposal",
+      "type": "uint64"
+     },
+     {
+      "internalType": "uint64",
+      "name": "createdAt",
+      "type": "uint64"
+     },
+     {
+      "internalType": "uint64",
+      "name": "guardianQuorumAt",
+      "type": "uint64"
+     },
+     {
+      "internalType": "uint64",
+      "name": "fallbackAt",
+      "type": "uint64"
+     },
+     {
+      "internalType": "uint64",
+      "name": "readyAt",
+      "type": "uint64"
+     },
+     {
+      "internalType": "uint64",
+      "name": "deadline",
+      "type": "uint64"
+     },
+     {
+      "internalType": "uint8",
+      "name": "guardianApprovals",
+      "type": "uint8"
+     },
+     {
+      "internalType": "uint8",
+      "name": "guardianRejections",
+      "type": "uint8"
+     },
+     {
+      "internalType": "bool",
+      "name": "ownerApproved",
+      "type": "bool"
+     },
+     {
+      "internalType": "enum IEpoch.ProposalState",
+      "name": "state",
+      "type": "uint8"
+     }
+    ],
+    "internalType": "struct IEpoch.RecoveryProposal",
+    "name": "",
+    "type": "tuple"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   },
+   {
+    "internalType": "uint256",
+    "name": "start",
+    "type": "uint256"
+   },
+   {
+    "internalType": "uint256",
+    "name": "count",
+    "type": "uint256"
+   }
+  ],
+  "name": "getProposalIds",
+  "outputs": [
+   {
+    "internalType": "uint256[]",
+    "name": "page",
+    "type": "uint256[]"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   },
+   {
+    "internalType": "uint256",
+    "name": "start",
+    "type": "uint256"
+   },
+   {
+    "internalType": "uint256",
+    "name": "count",
+    "type": "uint256"
+   }
+  ],
+  "name": "getRecoveryOutcomes",
+  "outputs": [
+   {
+    "components": [
+     {
+      "internalType": "bytes32",
+      "name": "recoveryId",
+      "type": "bytes32"
+     },
+     {
+      "internalType": "uint64",
+      "name": "checkpointSequence",
+      "type": "uint64"
+     },
+     {
+      "internalType": "enum IEpoch.RecoveryOutcome",
+      "name": "outcome",
+      "type": "uint8"
+     },
+     {
+      "internalType": "bytes32",
+      "name": "resultHash",
+      "type": "bytes32"
+     },
+     {
+      "internalType": "address",
+      "name": "recorder",
+      "type": "address"
+     },
+     {
+      "internalType": "uint64",
+      "name": "recordedAt",
+      "type": "uint64"
+     }
+    ],
+    "internalType": "struct IEpoch.RecoveryOutcomeRecord[]",
+    "name": "page",
+    "type": "tuple[]"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   },
+   {
+    "internalType": "uint256",
+    "name": "start",
+    "type": "uint256"
+   },
+   {
+    "internalType": "uint256",
+    "name": "count",
+    "type": "uint256"
+   }
+  ],
+  "name": "getRollbackRecords",
+  "outputs": [
+   {
+    "components": [
+     {
+      "internalType": "uint256",
+      "name": "proposalId",
+      "type": "uint256"
+     },
+     {
+      "internalType": "uint64",
+      "name": "fromSequence",
+      "type": "uint64"
+     },
+     {
+      "internalType": "uint64",
+      "name": "toSequence",
+      "type": "uint64"
+     },
+     {
+      "internalType": "uint64",
+      "name": "executedAt",
+      "type": "uint64"
+     }
+    ],
+    "internalType": "struct IEpoch.RollbackRecord[]",
+    "name": "page",
+    "type": "tuple[]"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   }
+  ],
+  "name": "getWorkflow",
+  "outputs": [
+   {
+    "components": [
+     {
+      "internalType": "address",
+      "name": "owner",
+      "type": "address"
+     },
+     {
+      "internalType": "address",
+      "name": "pendingOwner",
+      "type": "address"
+     },
+     {
+      "internalType": "enum IEpoch.WorkflowStatus",
+      "name": "status",
+      "type": "uint8"
+     },
+     {
+      "components": [
+       {
+        "internalType": "uint8",
+        "name": "guardianThreshold",
+        "type": "uint8"
+       },
+       {
+        "internalType": "bool",
+        "name": "ownerApprovalRequired",
+        "type": "bool"
+       },
+       {
+        "internalType": "uint32",
+        "name": "ownerFallbackDelay",
+        "type": "uint32"
+       },
+       {
+        "internalType": "uint32",
+        "name": "timelock",
+        "type": "uint32"
+       },
+       {
+        "internalType": "uint32",
+        "name": "approvalWindow",
+        "type": "uint32"
+       },
+       {
+        "internalType": "uint32",
+        "name": "executionWindow",
+        "type": "uint32"
+       }
+      ],
+      "internalType": "struct IEpoch.RecoveryPolicy",
+      "name": "policy",
+      "type": "tuple"
+     },
+     {
+      "internalType": "uint64",
+      "name": "checkpointCount",
+      "type": "uint64"
+     },
+     {
+      "internalType": "uint64",
+      "name": "headSequence",
+      "type": "uint64"
+     },
+     {
+      "internalType": "bytes32",
+      "name": "headHash",
+      "type": "bytes32"
+     },
+     {
+      "internalType": "uint256",
+      "name": "activeProposalId",
+      "type": "uint256"
+     },
+     {
+      "internalType": "string",
+      "name": "metadataURI",
+      "type": "string"
+     }
+    ],
+    "internalType": "struct IEpoch.Workflow",
+    "name": "",
+    "type": "tuple"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "proposalId",
+    "type": "uint256"
+   },
+   {
+    "internalType": "address",
+    "name": "account",
+    "type": "address"
+   }
+  ],
+  "name": "hasApproved",
+  "outputs": [
+   {
+    "internalType": "bool",
+    "name": "",
+    "type": "bool"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "proposalId",
+    "type": "uint256"
+   },
+   {
+    "internalType": "address",
+    "name": "account",
+    "type": "address"
+   }
+  ],
+  "name": "hasRejected",
+  "outputs": [
+   {
+    "internalType": "bool",
+    "name": "",
+    "type": "bool"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   },
+   {
+    "internalType": "address",
+    "name": "account",
+    "type": "address"
+   }
+  ],
+  "name": "isExecutor",
+  "outputs": [
+   {
+    "internalType": "bool",
+    "name": "",
+    "type": "bool"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   },
+   {
+    "internalType": "address",
+    "name": "account",
+    "type": "address"
+   }
+  ],
+  "name": "isGuardian",
+  "outputs": [
+   {
+    "internalType": "bool",
+    "name": "",
+    "type": "bool"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   },
+   {
+    "internalType": "bytes32",
+    "name": "reason",
+    "type": "bytes32"
+   }
+  ],
+  "name": "pause",
+  "outputs": [],
+  "stateMutability": "nonpayable",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   }
+  ],
+  "name": "proposalCount",
+  "outputs": [
+   {
+    "internalType": "uint256",
+    "name": "",
+    "type": "uint256"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "proposalId",
+    "type": "uint256"
+   }
+  ],
+  "name": "proposalStatus",
+  "outputs": [
+   {
+    "internalType": "enum IEpoch.ProposalState",
+    "name": "state",
+    "type": "uint8"
+   },
+   {
+    "internalType": "bool",
+    "name": "expired",
+    "type": "bool"
+   },
+   {
+    "internalType": "bool",
+    "name": "executable",
+    "type": "bool"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   },
+   {
+    "internalType": "bool",
+    "name": "rollback",
+    "type": "bool"
+   },
+   {
+    "internalType": "uint64",
+    "name": "targetSequence",
+    "type": "uint64"
+   },
+   {
+    "internalType": "address[]",
+    "name": "executorsToRemove",
+    "type": "address[]"
+   },
+   {
+    "internalType": "address[]",
+    "name": "executorsToAdd",
+    "type": "address[]"
+   },
+   {
+    "internalType": "address[]",
+    "name": "guardiansToRemove",
+    "type": "address[]"
+   },
+   {
+    "internalType": "bool",
+    "name": "resumeAfter",
+    "type": "bool"
+   }
+  ],
+  "name": "propose",
+  "outputs": [
+   {
+    "internalType": "uint256",
+    "name": "proposalId",
+    "type": "uint256"
+   }
+  ],
+  "stateMutability": "nonpayable",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   },
+   {
+    "internalType": "bool",
+    "name": "rollback",
+    "type": "bool"
+   },
+   {
+    "internalType": "uint64",
+    "name": "targetSequence",
+    "type": "uint64"
+   },
+   {
+    "internalType": "address[]",
+    "name": "executorsToRemove",
+    "type": "address[]"
+   },
+   {
+    "internalType": "address[]",
+    "name": "executorsToAdd",
+    "type": "address[]"
+   },
+   {
+    "internalType": "bool",
+    "name": "resumeAfter",
+    "type": "bool"
+   }
+  ],
+  "name": "propose",
+  "outputs": [
+   {
+    "internalType": "uint256",
+    "name": "proposalId",
+    "type": "uint256"
+   }
+  ],
+  "stateMutability": "nonpayable",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "proposalId",
+    "type": "uint256"
+   }
+  ],
+  "name": "queueWithoutOwner",
+  "outputs": [],
+  "stateMutability": "nonpayable",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   },
+   {
+    "internalType": "bytes32",
+    "name": "recoveryId",
+    "type": "bytes32"
+   },
+   {
+    "internalType": "uint64",
+    "name": "checkpointSequence",
+    "type": "uint64"
+   },
+   {
+    "internalType": "enum IEpoch.RecoveryOutcome",
+    "name": "outcome",
+    "type": "uint8"
+   },
+   {
+    "internalType": "bytes32",
+    "name": "resultHash",
+    "type": "bytes32"
+   }
+  ],
+  "name": "recordRecoveryOutcome",
+  "outputs": [],
+  "stateMutability": "nonpayable",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   }
+  ],
+  "name": "recoveryOutcomeCount",
+  "outputs": [
+   {
+    "internalType": "uint256",
+    "name": "",
+    "type": "uint256"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "address[]",
+    "name": "executors",
+    "type": "address[]"
+   },
+   {
+    "internalType": "address[]",
+    "name": "guardians",
+    "type": "address[]"
+   },
+   {
+    "components": [
+     {
+      "internalType": "uint8",
+      "name": "guardianThreshold",
+      "type": "uint8"
+     },
+     {
+      "internalType": "bool",
+      "name": "ownerApprovalRequired",
+      "type": "bool"
+     },
+     {
+      "internalType": "uint32",
+      "name": "ownerFallbackDelay",
+      "type": "uint32"
+     },
+     {
+      "internalType": "uint32",
+      "name": "timelock",
+      "type": "uint32"
+     },
+     {
+      "internalType": "uint32",
+      "name": "approvalWindow",
+      "type": "uint32"
+     },
+     {
+      "internalType": "uint32",
+      "name": "executionWindow",
+      "type": "uint32"
+     }
+    ],
+    "internalType": "struct IEpoch.RecoveryPolicy",
+    "name": "policy",
+    "type": "tuple"
+   },
+   {
+    "internalType": "string",
+    "name": "metadataURI",
+    "type": "string"
+   }
+  ],
+  "name": "registerWorkflow",
+  "outputs": [
+   {
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   }
+  ],
+  "stateMutability": "nonpayable",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "proposalId",
+    "type": "uint256"
+   }
+  ],
+  "name": "reject",
+  "outputs": [],
+  "stateMutability": "nonpayable",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   },
+   {
+    "internalType": "address",
+    "name": "executor",
+    "type": "address"
+   }
+  ],
+  "name": "relayNonce",
+  "outputs": [
+   {
+    "internalType": "uint256",
+    "name": "",
+    "type": "uint256"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   },
+   {
+    "internalType": "address",
+    "name": "account",
+    "type": "address"
+   }
+  ],
+  "name": "removeExecutor",
+  "outputs": [],
+  "stateMutability": "nonpayable",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   },
+   {
+    "internalType": "address",
+    "name": "account",
+    "type": "address"
+   }
+  ],
+  "name": "removeGuardian",
+  "outputs": [],
+  "stateMutability": "nonpayable",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   }
+  ],
+  "name": "rollbackCount",
+  "outputs": [
+   {
+    "internalType": "uint256",
+    "name": "",
+    "type": "uint256"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   },
+   {
+    "components": [
+     {
+      "internalType": "uint8",
+      "name": "guardianThreshold",
+      "type": "uint8"
+     },
+     {
+      "internalType": "bool",
+      "name": "ownerApprovalRequired",
+      "type": "bool"
+     },
+     {
+      "internalType": "uint32",
+      "name": "ownerFallbackDelay",
+      "type": "uint32"
+     },
+     {
+      "internalType": "uint32",
+      "name": "timelock",
+      "type": "uint32"
+     },
+     {
+      "internalType": "uint32",
+      "name": "approvalWindow",
+      "type": "uint32"
+     },
+     {
+      "internalType": "uint32",
+      "name": "executionWindow",
+      "type": "uint32"
+     }
+    ],
+    "internalType": "struct IEpoch.RecoveryPolicy",
+    "name": "policy",
+    "type": "tuple"
+   }
+  ],
+  "name": "setPolicy",
+  "outputs": [],
+  "stateMutability": "nonpayable",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   },
+   {
+    "internalType": "bytes32",
+    "name": "parentHash",
+    "type": "bytes32"
+   },
+   {
+    "internalType": "bytes32",
+    "name": "stateHash",
+    "type": "bytes32"
+   },
+   {
+    "internalType": "bytes32",
+    "name": "traceHash",
+    "type": "bytes32"
+   },
+   {
+    "internalType": "string",
+    "name": "dataURI",
+    "type": "string"
+   }
+  ],
+  "name": "submitCheckpoint",
+  "outputs": [
+   {
+    "internalType": "uint64",
+    "name": "sequence",
+    "type": "uint64"
+   }
+  ],
+  "stateMutability": "nonpayable",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   },
+   {
+    "components": [
+     {
+      "internalType": "bytes32",
+      "name": "parentHash",
+      "type": "bytes32"
+     },
+     {
+      "internalType": "bytes32",
+      "name": "stateHash",
+      "type": "bytes32"
+     },
+     {
+      "internalType": "bytes32",
+      "name": "traceHash",
+      "type": "bytes32"
+     },
+     {
+      "internalType": "string",
+      "name": "dataURI",
+      "type": "string"
+     }
+    ],
+    "internalType": "struct IEpoch.CheckpointSubmission",
+    "name": "submission",
+    "type": "tuple"
+   },
+   {
+    "internalType": "address",
+    "name": "executor",
+    "type": "address"
+   },
+   {
+    "internalType": "address",
+    "name": "relayer",
+    "type": "address"
+   },
+   {
+    "internalType": "uint256",
+    "name": "deadline",
+    "type": "uint256"
+   },
+   {
+    "internalType": "bytes",
+    "name": "signature",
+    "type": "bytes"
+   }
+  ],
+  "name": "submitCheckpointBySig",
+  "outputs": [
+   {
+    "internalType": "uint64",
+    "name": "sequence",
+    "type": "uint64"
+   }
+  ],
+  "stateMutability": "nonpayable",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   },
+   {
+    "internalType": "address",
+    "name": "newOwner",
+    "type": "address"
+   }
+  ],
+  "name": "transferOwnership",
+  "outputs": [],
+  "stateMutability": "nonpayable",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "workflowId",
+    "type": "uint256"
+   }
+  ],
+  "name": "unpause",
+  "outputs": [],
+  "stateMutability": "nonpayable",
+  "type": "function"
+ },
+ {
+  "inputs": [],
+  "name": "workflowCount",
+  "outputs": [
+   {
+    "internalType": "uint256",
+    "name": "",
+    "type": "uint256"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ }
+]

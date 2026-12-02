@@ -1,0 +1,18 @@
+Hand workflow #21 over to your wallet 0x047636808aeb3304c8a797565d6c9453ed3f8ff8:
+  1. The owner key on this machine offers ownership to that wallet (one transaction, its last).
+  2. You open the Owner page on upoch.tech with that wallet and press "Accept ownership".
+  3. This command sees the new owner on-chain, moves the owner key's leftover ETH to the agent's key, and deletes
+     the owner key from /home/user/.upoch/secrets.json. If you close this terminal first, run "upoch handover" again.
+From then on guardians, the timelock, executors, pause and ownership changes need that wallet's signature.
+
+Use a wallet on your phone or a hardware wallet. If the wallet lives in a browser on this machine, an agent with
+a shell can reach it too. Guardians can recover the workflow; keep that wallet's recovery phrase safe.
+Type "yes" to send the offer: yes
+Offered (0xc5312122d0c0060c5f110cd5cee656c8595bf5c0949961d7ce964fc93e7404ae).
+
+Now open this page in the browser or phone where the wallet 0x047636808aeb3304c8a797565d6c9453ed3f8ff8 is, connect it and press "Accept ownership":
+
+  https://upoch.tech/app/agents/21/owner
+
+Waiting for the acceptance on-chain (Ctrl+C to stop; run "upoch handover" again to continue later)…
+^C

@@ -1,0 +1,15 @@
+Register "Acme Payouts" on Robinhood Chain MAINNET (real ETH):
+  1. The owner 0xd9fb03539d9715b83ada93e99570842b2f854d2a registers a workflow with the executor 0x23264fefe875c75d56b724dbfacb490fba759677
+  2. The owner sends 0.000017 ETH to the executor for checkpoint gas
+  Owner balance 0.0000262 ETH; this needs about 0.0000256645 ETH (gas 0.02015 gwei).
+Type "yes" to send: yes
+
+Registered workflow #21 (0x88d58c6566ef7b2fe318c8a1c5f3982392dd942b95143461d3586a52e9ddbfc5).
+Executor funded (0x190fbc82fe28a3e2ede495de54c5eab84bd532eec58837cde725312e02872ba4).
+Debugger: https://upoch.tech/app/agents/21/debugger
+
+Connect your agent with one line:
+  Claude Code     claude mcp add upoch -- upoch mcp
+  Cursor, Codex   add an MCP server with the command: upoch mcp
+  ElizaOS         plugins: ["@upoch/plugin-elizaos"] in your character
+  LangChain       callbacks: [new UpochCallbackHandler()] from @upoch/langchain

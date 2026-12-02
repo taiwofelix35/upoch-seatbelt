@@ -1,0 +1,68 @@
+{
+  "config": {
+    "network": "mainnet",
+    "agentName": "Acme Payouts",
+    "agentId": "acme-payouts-a1cea3",
+    "workflowId": "21",
+    "storage": {
+      "kind": "ipfs",
+      "apiUrl": "https://rpc.filebase.io",
+      "gatewayUrl": "https://ipfs.filebase.io"
+    },
+    "maxCheckpointsPerDay": 100,
+    "owner": "0x047636808aeb3304c8a797565d6c9453ed3f8ff8"
+  },
+  "riskCheck": {
+    "allowedRecipients": [
+      "0x047636808aeb3304c8a797565d6c9453ed3f8ff8"
+    ],
+    "limits": {
+      "0x5fc5360d0400a0fd4f2af552add042d716f1d168": {
+        "perAction": "10000000",
+        "perDay": "20000000"
+      },
+      "native": {
+        "perAction": "10000000000000",
+        "perDay": "20000000000000"
+      }
+    },
+    "allowedOperationTypes": [
+      "transfer"
+    ]
+  },
+  "secretsPresent": {
+    "ownerKey": false,
+    "executorKey": true,
+    "checkpointKey": false,
+    "ipfsAuthorization": true
+  },
+  "chain": {
+    "chainId": 4663,
+    "ledger": "0x6179d9123c3c1f9e82f948101a4350cb55aa8c27",
+    "workflowId": "21",
+    "owner": "0x047636808AeB3304C8a797565d6c9453ED3F8ff8",
+    "pendingOwner": "0x0000000000000000000000000000000000000000",
+    "status": 0,
+    "checkpointCount": "4",
+    "headSequence": "3",
+    "policy": {
+      "guardianThreshold": 0,
+      "ownerApprovalRequired": true,
+      "ownerFallbackDelay": 0,
+      "timelock": 3600,
+      "approvalWindow": 86400,
+      "executionWindow": 86400
+    },
+    "executors": [
+      "0x23264feFe875C75d56B724DBFacb490fBA759677"
+    ],
+    "rollbacks": "0",
+    "verifiedPage": "https://upoch.tech/verified/21",
+    "agentPage": "https://upoch.tech/app/agents/21",
+    "ownerPage": "https://upoch.tech/app/agents/21/owner"
+  },
+  "balancesEth": {
+    "owner": "0.0000052220094",
+    "executor": "0.000112071385980242"
+  }
+}

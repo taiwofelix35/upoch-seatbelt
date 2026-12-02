@@ -1,0 +1,60 @@
+Risk Check rules (in /home/user/.upoch/config.json):
+  limits: none (upoch_send refuses every payment)
+  approved recipients: 0x047636808aeb3304c8a797565d6c9453ed3f8ff8
+  action types: any
+Type "yes" to save these rules: yes
+Saved. They apply to your agent's next check, without a restart.
+Risk Check rules (in /home/user/.upoch/config.json):
+  0x5fc5360d0400a0fd4f2af552add042d716f1d168: at most 10 per payment, 20 per day
+  approved recipients: 0x047636808aeb3304c8a797565d6c9453ed3f8ff8
+  action types: any
+Type "yes" to save these rules: yes
+Saved. They apply to your agent's next check, without a restart.
+Risk Check rules (in /home/user/.upoch/config.json):
+  0x5fc5360d0400a0fd4f2af552add042d716f1d168: at most 10 per payment, 20 per day
+  approved recipients: 0x047636808aeb3304c8a797565d6c9453ed3f8ff8
+  action types: transfer
+Type "yes" to save these rules: yes
+Saved. They apply to your agent's next check, without a restart.
+{
+  "network": "Robinhood Chain",
+  "chainId": 4663,
+  "contract": "0x6179d9123c3c1f9e82f948101a4350cb55aa8c27",
+  "agentId": "acme-payouts-a1cea3",
+  "executor": "0x23264fefe875c75d56b724dbfacb490fba759677",
+  "executorBalanceEth": "0.00001700",
+  "checkpointsToday": "0 of 100",
+  "openExecution": null,
+  "storage": "IPFS",
+  "owner": {
+    "address": "0xd9fb03539d9715b83ada93e99570842b2f854d2a",
+    "keyOnThisMachine": true,
+    "next": "The owner key is on this machine, where an agent with a shell could read it. Move ownership to your own wallet: \"upoch handover <your wallet address>\" in your own terminal.",
+    "page": "https://upoch.tech/app/agents/21/owner"
+  },
+  "funds": {
+    "where": "agent wallet",
+    "next": "The agent's money sits in its own key's wallet. Move it into a Safe you own with a daily allowance (upoch.tech Safe page, then \"upoch safe <address>\") so a stolen key can take at most the allowance."
+  },
+  "workflow": {
+    "id": "21",
+    "status": "Active",
+    "checkpoints": "0",
+    "headSequence": null,
+    "headHash": null,
+    "guardians": 0,
+    "timelockHours": 1
+  },
+  "debugger": "https://upoch.tech/app/agents/21/debugger",
+  "approvals": {
+    "on": false,
+    "next": "Off. The owner turns them on with \"upoch approvals pair\" in their own terminal."
+  }
+}
+Risk Check rules (in /home/user/.upoch/config.json):
+  0x5fc5360d0400a0fd4f2af552add042d716f1d168: at most 10 per payment, 20 per day
+  native: at most 0.00001 ETH per payment, 0.00002 ETH per day
+  approved recipients: 0x047636808aeb3304c8a797565d6c9453ed3f8ff8
+  action types: transfer
+Type "yes" to save these rules: yes
+Saved. They apply to your agent's next check, without a restart.
